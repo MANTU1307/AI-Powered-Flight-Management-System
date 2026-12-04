@@ -33,6 +33,9 @@ public class PaymentService {
     @Autowired
     private BookingRepository bookingRepository;
 
+    @Autowired
+    private EmailService emailService;
+
     @Value("${razorpay.key.id}")
     private String keyId;
 
@@ -106,6 +109,7 @@ public class PaymentService {
             Booking booking = payment.getBooking();
             booking.setStatus(BookingStatus.CONFIRMED);
             bookingRepository.save(booking);
+            emailService.sendBookingConfirmation(booking);
 
             return mapToResponse(payment);
 
